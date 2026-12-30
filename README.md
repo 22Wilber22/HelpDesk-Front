@@ -2,6 +2,12 @@
 
 Sistema de gestión de tickets de soporte técnico, diseñado para facilitar la administración de incidentes, clientes y usuarios con un sistema robusto de roles y permisos.
 
+## 📸 Capturas
+
+Pantalla de inicio de sesión:
+
+![Pantalla de inicio de sesión de HelpDesk](docs/login.png)
+
 ## 🚀 Características Principales
 
 ### 🎫 Gestión de Tickets
@@ -57,9 +63,11 @@ Sistema de gestión de tickets de soporte técnico, diseñado para facilitar la 
 
 ## 📦 Instalación y Configuración
 
+Requisitos: [Node.js](https://nodejs.org/) 20 o superior y npm.
+
 1.  **Clonar el repositorio:**
     ```bash
-    git clone <url-del-repo>
+    git clone https://github.com/22Wilber22/HelpDesk-Front.git
     cd HelpDesk-Front
     ```
 
@@ -69,15 +77,21 @@ Sistema de gestión de tickets de soporte técnico, diseñado para facilitar la 
     ```
 
 3.  **Configurar variables de entorno:**
-    Crear un archivo `.env` en la raíz del proyecto (basado en `.env.example` si existe):
-    ```env
-    VITE_API_URL=http://localhost:3000/api
+    Copia el archivo de ejemplo y ajústalo si hace falta:
+    ```bash
+    cp .env.example .env
     ```
+    El archivo `.env` debe definir la URL base de la API:
+    ```env
+    VITE_API_URL=/api
+    ```
+    Si `VITE_API_URL` no está definida, el cliente usa `/api` por defecto. En desarrollo, Vite redirige `/api` al backend configurado en `vite.config.js`. Para apuntar a otro servidor, usa la URL completa de esa API, por ejemplo `https://tu-backend.example.com`.
 
 4.  **Ejecutar en desarrollo:**
     ```bash
     npm run dev
     ```
+    La aplicación queda disponible en `http://localhost:5173`.
 
 5.  **Construir para producción:**
     ```bash
@@ -100,3 +114,8 @@ src/
 ├── constants/          # Constantes globales (roles, estados)
 └── App.jsx             # Configuración de rutas
 ```
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
